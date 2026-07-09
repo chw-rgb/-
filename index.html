@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧農業與環境監測實務</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      background: #f5f7f4;
+      color: #1f2d24;
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, #143d2a, #2f6f4e);
+      color: white;
+      padding: 72px 10%;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin: 0 0 15px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 20px;
+      max-width: 880px;
+    }
+
+    nav {
+      background: #ffffff;
+      padding: 14px 10%;
+      position: sticky;
+      top: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      z-index: 10;
+    }
+
+    nav a {
+      margin-right: 22px;
+      color: #24563e;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 52px 10%;
+    }
+
+    h2 {
+      color: #163d2d;
+      border-left: 6px solid #6fa86f;
+      padding-left: 12px;
+      margin-bottom: 24px;
+    }
+
+    .lead {
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #24563e;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: #e8f1e8;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: #1f4c35;
+    }
+
+    .chart-box {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      max-width: 880px;
+      margin: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #e5e5e5;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #24563e;
+      color: white;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #dbead7;
+      color: #24563e;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin: 4px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    footer {
+      background: #163d2d;
+      color: white;
+      padding: 30px 10%;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 30px;
+      }
+
+      header p {
+        font-size: 17px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>智慧農業與環境監測實務</h1>
+    <p>
+      以設施農業、環境感測、資料視覺化與 AIoT 應用為核心，
+      培養學生理解農業現場問題、建立監測系統、分析環境資料並提出改善策略的能力。
+    </p>
+    <div class="hero-meta">
+      國立虎尾科技大學 農業科技系｜大學部課程示範網頁｜2026
+    </div>
+  </header>
+
+  <nav>
+    <a href="#intro">課程簡介</a>
+    <a href="#goals">學習目標</a>
+    <a href="#chart">圖表分析</a>
+    <a href="#weeks">週次規劃</a>
+    <a href="#outcomes">成果展示</a>
+  </nav>
+
+  <section id="intro">
+    <h2>課程簡介</h2>
+    <div class="card">
+      <p class="lead">
+        隨著設施農業、自動化環控與智慧感測技術快速發展，農業生產已逐漸從經驗管理
+        轉向數據輔助決策。本課程將帶領學生從作物生理與環境需求出發，學習如何使用
+        溫度、濕度、光照、CO₂、EC、pH 等感測資料，評估作物生長狀態，並進一步建立
+        簡易的環境監測與資料視覺化系統。
+      </p>
+      <p>
+        課程強調「問題導向」與「田間實作」，學生需觀察實際農業場域問題，進行資料蒐集、
+        圖表分析與改善方案設計，最後完成一份具有應用價值的智慧農業專題成果。
+      </p>
+    </div>
+  </section>
+
+  <section id="goals">
+    <h2>學習目標</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>01 理解作物環境需求</h3>
+        <p>認識溫度、光度、濕度、VPD 與養液條件對作物生長的影響。</p>
+      </div>
+      <div class="card">
+        <h3>02 建立感測系統概念</h3>
+        <p>了解感測器、微控制器、資料傳輸與雲端平台的基本架構。</p>
+      </div>
+      <div class="card">
+        <h3>03 進行資料視覺化</h3>
+        <p>將環境資料轉換為圖表，判讀趨勢並提出管理建議。</p>
+      </div>
+      <div class="card">
+        <h3>04 完成專題實作</h3>
+        <p>整合農業知識與 AIoT 技術，完成一項智慧農業應用作品。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>課程學習流程</h2>
+    <div class="process">
+      <div class="step">作物問題觀察</div>
+      <div class="step">感測資料蒐集</div>
+      <div class="step">圖表與數據分析</div>
+      <div class="step">環控策略設計</div>
+      <div class="step">成果發表</div>
+    </div>
+  </section>
+
+  <section id="chart">
+    <h2>圖表分析：課程能力比重</h2>
+    <div class="chart-box">
+      <canvas id="courseChart"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <h2>圖表分析：課程活動時間配置</h2>
+    <div class="chart-box">
+      <canvas id="timeChart"></canvas>
+    </div>
+  </section>
+
+  <section id="weeks">
+    <h2>週次課程規劃</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>週次</th>
+          <th>主題</th>
+          <th>學習重點</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>第 1 週</td>
+          <td>智慧農業概論</td>
+          <td>AIoT、設施農業與環控系統介紹。</td>
+        </tr>
+        <tr>
+          <td>第 2 週</td>
+          <td>作物與環境因子</td>
+          <td>溫度、光度、濕度、VPD 與作物生理反應。</td>
+        </tr>
+        <tr>
+          <td>第 3 週</td>
+          <td>感測器原理</td>
+          <td>溫濕度、光照、CO₂、EC、pH 感測器應用。</td>
+        </tr>
+        <tr>
+          <td>第 4 週</td>
+          <td>資料蒐集與紀錄</td>
+          <td>建立資料表、雲端紀錄與基本資料清理。</td>
+        </tr>
+        <tr>
+          <td>第 5 週</td>
+          <td>圖表視覺化</td>
+          <td>長條圖、折線圖、趨勢判讀與異常值檢視。</td>
+        </tr>
+        <tr>
+          <td>第 6 週</td>
+          <td>專題實作與成果發表</td>
+          <td>學生分組完成智慧農業監測案例，並進行成果展示。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="outcomes">
+    <h2>預期學習成果</h2>
+    <div class="card">
+      <span class="tag">環境監測</span>
+      <span class="tag">資料分析</span>
+      <span class="tag">圖表製作</span>
+      <span class="tag">設施農業</span>
+      <span class="tag">AIoT 應用</span>
+      <span class="tag">專題發表</span>
+
+      <p>
+        修課學生完成課程後，應能針對一個農業場域問題，提出感測資料蒐集方式，
+        製作基本圖表，判讀環境變化與作物生長之間的關係，並提出具體改善建議。
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 智慧農業與環境監測課程示範頁｜可部署於 GitHub Pages</p>
+  </footer>
+
+  <script>
+    const ctx1 = document.getElementById('courseChart');
+
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['作物生理', '感測器應用', '資料視覺化', '環控判讀', '專題實作'],
+        datasets: [{
+          label: '課程能力比重 (%)',
+          data: [20, 25, 20, 15, 20],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 30
+          }
+        }
+      }
+    });
+
+    const ctx2 = document.getElementById('timeChart');
+
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['教師講授', '田間觀察', '感測器操作', '資料分析', '成果發表'],
+        datasets: [{
+          label: '課程活動時間配置',
+          data: [25, 20, 25, 20, 10],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+  </script>
+</body>
+</html>
